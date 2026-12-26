@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Utillitudo — produtos úteis, novidades e ofertas selecionadas de diversos marketplaces.">
+  <title>UTILLITUDO | Tudo útil em um só lugar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="topbar">
+    <div class="container topbar__content">
+      <span>Ofertas selecionadas de diversos marketplaces</span>
+      <a href="#sobre">Conheça a Utillitudo</a>
+    </div>
+  </div>
+
+  <header class="header" id="inicio">
+    <div class="container header__main">
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="logo" href="#inicio" aria-label="Utillitudo — início">
+        <span class="logo__mark">U</span>
+        <span>UTILLITUDO</span>
+      </a>
+
+      <form class="search" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">Pesquisar produtos</label>
+        <input id="searchInput" type="search" placeholder="Buscar produtos, marcas e categorias..." autocomplete="off">
+        <button type="submit" aria-label="Pesquisar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
+        </button>
+      </form>
+
+      <nav class="header-actions" aria-label="Ações do usuário">
+        <button class="header-action" id="accountBtn" type="button" aria-label="Minha conta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0m12-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+          <span>Conta</span>
+        </button>
+        <button class="header-action" id="favoritesBtn" type="button" aria-label="Abrir favoritos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+          <span>Favoritos</span>
+          <b class="action-count" id="favoriteCount">0</b>
+        </button>
+        <button class="header-action" id="bagBtn" type="button" aria-label="Abrir sacola">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Zm3 0V6a3 3 0 0 1 6 0v2"/></svg>
+          <span>Sacola</span>
+          <b class="action-count" id="bagCount">0</b>
+        </button>
+      </nav>
+    </div>
+
+    <nav class="nav" id="mainNav" aria-label="Navegação principal">
+      <div class="container nav__inner">
+        <button class="all-categories" id="allCategoriesBtn" type="button">
+          <span class="hamburger">☰</span> Todas as categorias
+        </button>
+        <a href="#destaques">Destaques</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero container" aria-label="Banners promocionais">
+      <div class="hero__slides" id="heroSlides">
+        <article class="hero__slide active" style="--hero-image:url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=85')">
+          <div class="hero__overlay"></div>
+          <div class="hero__content">
+            <span class="eyebrow">CURADORIA UTILLITUDO</span>
+            <h1>Tudo o que você precisa, em um só lugar!</h1>
+            <p>Descubra produtos incríveis, novidades e ofertas selecionadas.</p>
+            <a class="btn btn--primary" href="#destaques">Explorar produtos</a>
+          </div>
+        </article>
+        <article class="hero__slide" style="--hero-image:url('https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1600&q=85')">
+          <div class="hero__overlay"></div>
+          <div class="hero__content">
+            <span class="eyebrow">ENCONTRE O QUE FAZ SENTIDO</span>
+            <h1>Praticidade para todos os momentos</h1>
+            <p>Uma seleção de utilidades para casa, tecnologia, lazer e muito mais.</p>
+            <a class="btn btn--primary" href="#categorias">Ver categorias</a>
+          </div>
+        </article>
+        <article class="hero__slide" style="--hero-image:url('https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1600&q=85')">
+          <div class="hero__overlay"></div>
+          <div class="hero__content">
+            <span class="eyebrow">NOVIDADES SEMPRE</span>
+            <h1>Achados úteis, curiosos e inteligentes</h1>
+            <p>Explore descobertas selecionadas para simplificar o seu dia.</p>
+            <a class="btn btn--primary" href="#achadinhos">Ver achadinhos</a>
+          </div>
+        </article>
+      </div>
+      <div class="hero__controls">
+        <button id="heroPrev" type="button" aria-label="Banner anterior">‹</button>
+        <div id="heroDots" class="hero__dots" aria-label="Selecionar banner"></div>
+        <button id="heroNext" type="button" aria-label="Próximo banner">›</button>
+      </div>
+    </section>
+
+    <section class="categories container" id="categorias">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">NAVEGAÇÃO RÁPIDA</span>
+          <h2>Explore por categoria</h2>
+        </div>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="toolbar-wrap container" id="filtros">
+      <div class="toolbar">
+        <div class="filter-status">
+          <button class="clear-filter" id="clearFilter" type="button" hidden>Limpar filtro ×</button>
+          <span id="resultCount" aria-live="polite"></span>
+        </div>
+        <label for="sortSelect">Ordenar por
+          <select id="sortSelect">
+            <option value="featured">Relevância</option>
+            <option value="priceAsc">Menor preço</option>
+            <option value="priceDesc">Maior preço</option>
+            <option value="discountDesc">Maior desconto</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="results container" id="searchResults" hidden>
+      <div class="section-heading">
+        <div><span class="section-kicker">RESULTADOS</span><h2 id="resultsTitle">Produtos encontrados</h2></div>
+      </div>
+      <div class="product-grid" id="resultsGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <span>⌕</span><h3>Nenhum produto encontrado</h3>
+        <p>Tente outro termo ou escolha uma categoria diferente.</p>
+      </div>
+    </section>
+
+    <section class="store-section container" id="destaques">
+      <div class="section-heading"><div><span class="section-kicker">SELEÇÃO ESPECIAL</span><h2>Produtos em destaque</h2></div><a href="#destaques">Ver mais ›</a></div>
+      <div class="product-grid" id="featuredGrid"></div>
+    </section>
+
+    <aside class="transparency container">
+      <strong>Transparência:</strong> alguns links deste site podem gerar comissão para a Utillitudo, sem custo adicional para você.
+    </aside>
+  </main>
+
+  <footer class="footer" id="sobre">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo logo--light" href="#inicio"><span class="logo__mark">U</span><span>UTILLITUDO</span></a>
+        <p>Uma curadoria de produtos úteis, interessantes e ofertas de diversos marketplaces.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Pinterest">p</a>
+        </div>
+      </div>
+      <div><h3>Categorias</h3><ul id="footerCategories"></ul></div>
+      <div><h3>Institucional</h3><ul><li id="sobre-nos"><a href="#sobre-nos">Sobre nós</a></li><li id="privacidade"><a href="#privacidade">Política de privacidade</a></li><li id="termos"><a href="#termos">Termos de uso</a></li><li><a href="mailto:contato@utillitudo.com.br">Contato</a></li></ul></div>
+      <div><h3>Contato</h3><ul><li><a href="mailto:contato@utillitudo.com.br">contato@utillitudo.com.br</a></li><li><span>Atendimento comercial</span></li></ul></div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 UTILLITUDO. Todos os direitos reservados.</span>
+      <span>Alguns links podem gerar comissão, sem custo adicional ao comprador.</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="favorites-drawer" id="favoritesDrawer" aria-hidden="true" aria-label="Produtos favoritos">
+    <div class="drawer__header"><h2>Meus favoritos</h2><button id="closeFavorites" type="button" aria-label="Fechar favoritos">×</button></div>
+    <div class="drawer__content" id="favoritesContent"></div>
+  </aside>
+  <aside class="favorites-drawer" id="bagDrawer" aria-hidden="true" aria-label="Sacola">
+    <div class="drawer__header"><h2>Minha sacola</h2><button id="closeBag" type="button" aria-label="Fechar sacola">×</button></div>
+    <div class="drawer__content" id="bagContent"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="accountModal" aria-hidden="true">
+    <section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="modal-close" id="closeAccount" type="button" aria-label="Fechar conta">×</button>
+      <span class="section-kicker">SUA UTILLITUDO</span>
+      <h2 id="accountTitle">Minha conta</h2>
+      <p class="account-note">O perfil desta demonstração fica salvo somente neste dispositivo.</p>
+      <form id="accountForm">
+        <label for="accountName">Nome</label>
+        <input id="accountName" name="name" required autocomplete="name">
+        <label for="accountEmail">E-mail</label>
+        <input id="accountEmail" name="email" type="email" required autocomplete="email">
+        <button class="btn btn--primary" type="submit">Salvar perfil</button>
+      </form>
+      <div id="accountProfile" class="account-profile" hidden></div>
+      <button id="logoutAccount" class="text-btn" type="button" hidden>Remover perfil deste dispositivo</button>
+    </section>
+  </div>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Voltar ao topo">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
