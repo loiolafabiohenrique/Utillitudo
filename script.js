@@ -537,15 +537,6 @@ function initCategoryPage() {
       localStorage.setItem("utillitudoFavorites", JSON.stringify(state.favorites));
       renderCategoryProducts();
     }
-    const bagButton = event.target.closest("[data-bag]");
-    if (bagButton) {
-      const id = Number(bagButton.dataset.bag);
-      const index = state.bag.indexOf(id);
-      if (index >= 0) state.bag.splice(index,1);
-      else state.bag.push(id);
-      localStorage.setItem("utillitudoBag", JSON.stringify(state.bag));
-      renderCategoryProducts();
-    }
   });
 }
 
@@ -580,7 +571,6 @@ function productCard(product) {
         </div>
         <div class="product-card__actions">
           <a class="btn" href="${affiliateUrl(product)}" target="_blank" rel="sponsored noopener noreferrer">Ver produto</a>
-          <button class="bag-add-btn ${state.bag.includes(product.id) ? "active" : ""}" type="button" data-bag="${product.id}">${state.bag.includes(product.id) ? "Na sacola ✓" : "Adicionar à sacola"}</button>
         </div>
       </div>
     </article>`;
@@ -652,8 +642,6 @@ function toggleFavorite(id) {
 
 function updateFavoriteButtons() {
   document.getElementById("favoriteCount").textContent = state.favorites.length;
-  const bagCount = document.getElementById("bagCount");
-  if (bagCount) bagCount.textContent = state.bag.length;
   document.querySelectorAll("[data-favorite]").forEach(button => {
     const active = state.favorites.includes(Number(button.dataset.favorite));
     button.classList.toggle("active", active);
@@ -669,98 +657,19 @@ function renderFavorites() {
     content.innerHTML = '<div class="drawer-empty"><h3>Sua lista está vazia</h3><p>Toque no coração dos produtos para salvar aqui.</p></div>';
     return;
   }
-  content.innerHTML = favorites.map(product => `
-    <div class="favorite-item">
-      <img src="${product.image}" alt="">
-      <div><strong>${product.name}</strong><span>${money(product.price)}</span></div>
-      <button type="button" data-remove-favorite="${product.id}" aria-label="Remover favorito">×</button>
-    </div>`).join("");
-}
-
-function renderBag() {
-  const content = window.document.getElementById("bagContent");
-  if (!content) return;
-  const bagItems = products.filter(product => state.bag.includes(product.id));
-  window.document.getElementById("bagCount").textContent = bagItems.length;
-  if (!bagItems.length) {
-    content.innerHTML = '<div class="drawer-empty"><h3>Sua sacola está vazia</h3><p>Adicione produtos para montar sua lista de interesses.</p></div>';
-    return;
-  }
-  content.innerHTML = bagItems.map(product => `
-    <div class="favorite-item">
-      <img src="${product.image}" alt="">
-      <div><strong>${product.name}</strong><span>${money(product.price)}</span><a href="${affiliateUrl(product)}" target="_blank" rel="sponsored noopener noreferrer" style="display:block;font-size:11px;margin-top:5px">Ver no marketplace</a></div>
-      <button type="button" data-remove-bag="${product.id}" aria-label="Remover da sacola">×</button>
-    </div>`).join("");
-}
-
-function toggleBag(id) {
-  id = Number(id);
-  const index = state.bag.indexOf(id);
-  if (index >= 0) state.bag.splice(index,1);
-  else state.bag.push(id);
-  localStorage.setItem("utillitudoBag", JSON.stringify(state.bag));
-  renderBag();
-  document.querySelectorAll("[data-bag]").forEach(button => {
-    const active = state.bag.includes(Number(button.dataset.bag));
-    button.classList.toggle("active", active);
-    button.textContent = active ? "Na sacola ✓" : "Adicionar à sacola";
-  });
-  showToast(index >= 0 ? "Produto removido da sacola." : "Produto adicionado à sacola.");
-}
-
-function openBagSafe() {
-  renderBag();
-  window.document.querySelector("#bagDrawer").classList.add("open");
-  window.document.querySelector("#drawerBackdrop").classList.add("open");
-  window.document.querySelector("#bagDrawer").setAttribute("aria-hidden","false");
-}
-
-function openBag() {
-  renderBag();
-  document.getElementByById("bagDrawer").classList.add("open");
-  document.getElementById("drawerBackdrop").classList.add("open");
-  document.getElementById("bagDrawer").setAttribute("aria-hidden","false");
-}
-
-function closeBagSafe() {
-  window.document.querySelector("#bagDrawer").classList.remove("open");
-  window.document.querySelector("#drawerBackdrop").classList.remove("open");
-  window.document.querySelector("#bagDrawer").setAttribute("aria-hidden","true");
-}
-
-function closeBag() {
-  document.getElementById("bagDrawer").classList.remove("open");
-  document.getElementById("drawerBackdrop").classList.remove("open");
-  document.getElementById("bagDrawer").setAttribute("aria-hidden","true");
-}
-
-function openAccount() {
-  renderAccount();
-  document.getElementById("accountModal").classList.add("open");
-  document.getElementById("accountModal").setAttribute("aria-hidden","false");
-}
-
-function closeAccount() {
-  document.getElementById("accountModal").classList.remove("open");
-  document.getElementById("accountModal").setAttribute("aria-hidden","true");
-}
-
-function getAccountProfile() {
-  return JSON.parse(localStorage.getItem("utillitudoAccount") || "null");
-}
-
-function renderAccount() {
-  const profile = getAccountProfile();
-  const form = document.getElementById("accountForm");
-  const profileBox = document.getElementById("accountProfile");
-  const logout = document.getElementById("logoutAccount");
-  form.hidden = Boolean(profile);
-  profileBox.hidden = !profile;
-  logout.hidden = !profile;
-  if (profile) {
-    profileBox.innerHTML = `<strong>${profile.name}</strong><br>${profile.email}`;
-  }
+  content.innerHTML = favorites.map(product => {
+    const productUrl = affiliateUrl(product);
+    return `
+      <div class="favorite-item">
+        <img src="${product.image}" alt="">
+        <div>
+          <strong>${product.name}</strong>
+          <span>${money(product.price)}</span>
+          ${productUrl !== "#" ? `<a class="favorite-item__buy" href="${productUrl}" target="_blank" rel="sponsored noopener noreferrer">Comprar no marketplace</a>` : ""}
+        </div>
+        <button type="button" data-remove-favorite="${product.id}" aria-label="Remover favorito">×</button>
+      </div>`;
+  }).join("");
 }
 
 function openFavorites() {
@@ -812,12 +721,8 @@ function initHero() {
 document.addEventListener("click", event => {
   const favoriteButton = event.target.closest("[data-favorite]");
   if (favoriteButton) toggleFavorite(favoriteButton.dataset.favorite);
-  const bagButton = event.target.closest("[data-bag]");
-  if (bagButton) toggleBag(bagButton.dataset.bag);
   const removeButton = event.target.closest("[data-remove-favorite]");
   if (removeButton) toggleFavorite(removeButton.dataset.removeFavorite);
-  const removeBagButton = event.target.closest("[data-remove-bag]");
-  if (removeBagButton) toggleBag(removeBagButton.dataset.removeBag);
   const categoryCard = event.target.closest("[data-category]");
   if (categoryCard) {
     const slugs = {
@@ -851,25 +756,8 @@ document.getElementById("searchInput").addEventListener("input", event => {
 document.getElementById("sortSelect").addEventListener("change", applyFiltersAndSort);
 document.getElementById("clearFilter").addEventListener("click", clearFilters);
 document.getElementById("favoritesBtn").addEventListener("click", openFavorites);
-document.getElementById("bagBtn").addEventListener("click", openBagSafe);
 document.getElementById("closeFavorites").addEventListener("click", closeFavorites);
-document.getElementById("closeBag").addEventListener("click", closeBagSafe);
-document.getElementById("drawerBackdrop").addEventListener("click", () => { closeFavorites(); closeBagSafe(); });
-document.getElementById("accountBtn").addEventListener("click", openAccount);
-document.getElementById("closeAccount").addEventListener("click", closeAccount);
-document.getElementById("accountModal").addEventListener("click", event => { if (event.target === event.currentTarget) closeAccount(); });
-document.getElementById("accountForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  localStorage.setItem("utillitudoAccount", JSON.stringify({ name:data.get("name").trim(), email:data.get("email").trim() }));
-  renderAccount();
-  showToast("Perfil salvo neste dispositivo.");
-});
-document.getElementById("logoutAccount").addEventListener("click", () => {
-  localStorage.removeItem("utillitudoAccount");
-  renderAccount();
-  showToast("Perfil removido deste dispositivo.");
-});
+document.getElementById("drawerBackdrop").addEventListener("click", closeFavorites);
 
 const menuToggle = document.getElementById("menuToggle");
 menuToggle.addEventListener("click", () => {
@@ -891,13 +779,12 @@ window.addEventListener("scroll", () => backToTop.classList.toggle("visible", wi
 backToTop.addEventListener("click", () => window.scrollTo({ top:0, behavior:"smooth" }));
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape") { closeFavorites(); closeBagSafe(); closeAccount(); }
+  if (event.key === "Escape") closeFavorites();
 });
 
 renderCategories();
 renderSection("featured","featuredGrid");
 updateFavoriteButtons();
 renderFavorites();
-renderBag();
 initHero();
 }
