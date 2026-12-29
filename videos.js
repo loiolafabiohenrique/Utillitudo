@@ -1,5 +1,13 @@
 (() => {
-  const cards = [...document.querySelectorAll(".video-card")];
+  const feed = document.querySelector(".video-feed");
+  const cards = [...feed.querySelectorAll(".video-card")];
+
+  for (let index = cards.length - 1; index > 0; index--) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [cards[index], cards[randomIndex]] = [cards[randomIndex], cards[index]];
+  }
+  cards.forEach(card => feed.appendChild(card));
+
   const visibility = new Map(cards.map(card => [card, 0]));
   const loadedFrames = new WeakSet();
   let activeCard = null;
@@ -51,7 +59,7 @@
     entries.forEach(entry => visibility.set(entry.target, entry.intersectionRatio));
     chooseActiveCard();
   }, {
-    root: document.querySelector(".video-feed"),
+    root: feed,
     threshold: [0, 0.65, 1]
   });
 
