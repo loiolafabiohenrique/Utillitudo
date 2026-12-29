@@ -374,7 +374,17 @@ const products = [
   { id:346, name:"Ventilador Teto Arno Ultimate 3 Pás com Controle Remoto VX15", category:"Eletrodomésticos", price:659.90, originalPrice:799.90, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_627129-MLA99978530947_112025-F.webp", affiliateUrl:"https://meli.la/12o5dLh", sections:[] },
   { id:347, name:"Purificador De Água Ibbl E-due Prata 79073001", category:"Eletrodomésticos", price:569.99, originalPrice:null, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_620308-MLA99408879964_112025-F.webp", affiliateUrl:"https://meli.la/2hJxaNL", sections:[] },
   { id:348, name:"Ventilador Arno X-treme 9 Parede 40cm Ve9p 40 Cm Preto 220v", category:"Eletrodomésticos", price:399.90, originalPrice:509.90, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_996043-MLA99945687601_112025-F.webp", affiliateUrl:"https://meli.la/2J9ervT", sections:[] },
-  { id:349, name:"Geladeira Consul Frost Free 377 Litros Duplex Branca - CRM44MB", category:"Eletrodomésticos", price:2919.99, originalPrice:3599.99, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_668481-MLA88056467579_072025-F.webp", affiliateUrl:"https://meli.la/2C29tSB", sections:[] }
+  { id:349, name:"Geladeira Consul Frost Free 377 Litros Duplex Branca - CRM44MB", category:"Eletrodomésticos", price:2919.99, originalPrice:3599.99, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_668481-MLA88056467579_072025-F.webp", affiliateUrl:"https://meli.la/2C29tSB", sections:[] },
+  { id:350, name:"Top Puma Original Feminino Alta Sustentação Academia Fitness", category:"Esportes e Fitness", price:45.99, originalPrice:null, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_899152-MLB113410235826_072026-F-top-puma-original-feminino-alta-sustentacao-academia-fitness.webp", affiliateUrl:"https://meli.la/28iybEo", sections:[] },
+  { id:351, name:"Caixa Termica Suv Cooler Com Alça 20 Litros Praia Pesca", category:"Esportes e Fitness", price:69.99, originalPrice:null, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_733302-MLA99505909882_112025-F.webp", affiliateUrl:"https://meli.la/1cJcZ7F", sections:[] },
+  { id:352, name:"Colete Salva Vidas Pesca Flutuador Caiaque Piscina 70 A 110", category:"Esportes e Fitness", price:99.90, originalPrice:null, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_677145-MLB120814879169_112026-F-colete-salva-vidas-pesca-flutuador-caiaque-piscina-70-a-110.webp", affiliateUrl:"https://meli.la/1PTWWD1", sections:[] },
+  { id:353, name:"Tênis Mizuno Esportivo Inspire 18 Macio Corrida", category:"Esportes e Fitness", price:139.99, originalPrice:349.99, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_838694-MLB119741453502_112026-F-tenis-mizuno-esportivo-inspire-18-macio-corrida.webp", affiliateUrl:"https://meli.la/24eXcxJ", sections:[] },
+  { id:354, name:"Tênis Flyer Runner Mesh Feminino Puma", category:"Esportes e Fitness", price:199.99, originalPrice:null, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_745008-MLA107265285199_022026-F.webp", affiliateUrl:"https://meli.la/251qfpY", sections:[] },
+  { id:355, name:"Bicicleta Aro 29 Krw Alumínio 24 Vel Freio A Disco Suspensão Dianteira ", category:"Esportes e Fitness", price:896.99, originalPrice:null, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_911462-MLA99488408692_112025-F.webp", affiliateUrl:"https://meli.la/24pnTsC", sections:[] },
+  { id:356, name:"Kit 5 Camisetas Básicas Masculina Dry Fit Lisa Tradicional", category:"Esportes e Fitness", price:65.99, originalPrice:null, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_667671-MLB113518491353_062026-F-kit-5-camisetas-basicas-masculina-dry-fit-lisa-tradicional.webp", affiliateUrl:"https://meli.la/2YRoBSb", sections:[] },
+  { id:357, name:"Kit Halteres 3 Em 1 Peso Musculação Até 20kg Ajustável", category:"Esportes e Fitness", price:289.99, originalPrice:429.99, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_736304-MLA84850918113_052025-F.webp", affiliateUrl:"https://meli.la/2qxZvh3", sections:[] },
+  { id:358, name:"Kit Roda Abdominal Barra De Flexão Corda De Pular Exercício", category:"Esportes e Fitness", price:69.99, originalPrice:null, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_943722-MLB73001098741_112023-F-kit-roda-abdominal-barra-de-flexao-corda-de-pular-exercicio.webp", affiliateUrl:"https://meli.la/2Bnj2Xf", sections:[] },
+  { id:359, name:"Bicicleta Aro 29 Ksw Xlt 100 24 Marchas Alumínio", category:"Esportes e Fitness", price:849.99, originalPrice:null, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_698816-MLA109600409566_042026-F.webp", affiliateUrl:"https://meli.la/2Wzq2HM", sections:[] }
 
 ];
 
@@ -398,6 +408,46 @@ const affiliateUrl = product => {
   return product.affiliateUrl;
 };
 
+function updateSeoMetadata({ title, description, canonicalUrl, structuredData }) {
+  document.title = title;
+
+  const setMeta = (attribute, key, content) => {
+    let element = document.head.querySelector(`meta[${attribute}="${key}"]`);
+    if (!element) {
+      element = document.createElement("meta");
+      element.setAttribute(attribute, key);
+      document.head.appendChild(element);
+    }
+    element.content = content;
+  };
+
+  setMeta("name", "description", description);
+  setMeta("name", "robots", "index,follow,max-image-preview:large");
+  setMeta("property", "og:type", "website");
+  setMeta("property", "og:site_name", "UTILLITUDO");
+  setMeta("property", "og:title", title);
+  setMeta("property", "og:description", description);
+  setMeta("property", "og:url", canonicalUrl);
+  setMeta("name", "twitter:card", "summary");
+
+  let canonical = document.head.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    document.head.appendChild(canonical);
+  }
+  canonical.href = canonicalUrl;
+
+  let schema = document.head.querySelector("#utillitudoPageSchema");
+  if (!schema) {
+    schema = document.createElement("script");
+    schema.id = "utillitudoPageSchema";
+    schema.type = "application/ld+json";
+    document.head.appendChild(schema);
+  }
+  schema.textContent = JSON.stringify(structuredData).replace(/</g, "\\u003c");
+}
+
 function categoryProductCard(product) {
   const pct = discount(product);
   const isFavorite = state.favorites.includes(product.id);
@@ -409,7 +459,32 @@ function categoryProductCard(product) {
 function initCategoryPage() {
   const categoryName = document.body.dataset.categoryPage;
   const category = categories.find(item => item.name === categoryName) || categories[0];
-  document.title = `${category.name} | UTILLITUDO`;
+  const categoryUrl = `https://utillitudo.netlify.app/${location.pathname.split("/").pop()}`;
+  const categoryDescription = `Descubra produtos de ${category.name} e ofertas selecionadas na UTILLITUDO. Confira opções de lojas online e acesse as ofertas disponíveis.`;
+  const categoryProducts = products.filter(product =>
+    product.category === categoryName && product.name && product.image && Number.isFinite(product.price)
+  );
+  updateSeoMetadata({
+    title: `${category.name} | Ofertas e produtos selecionados | UTILLITUDO`,
+    description: categoryDescription,
+    canonicalUrl: categoryUrl,
+    structuredData: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: `${category.name} | UTILLITUDO`,
+      description: categoryDescription,
+      url: categoryUrl,
+      inLanguage: "pt-BR",
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: categoryProducts.map((product, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: product.name
+        }))
+      }
+    }
+  });
 
   document.body.innerHTML = `
     <header class="header">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://utillitudo.netlify.app/sitemap.xml
