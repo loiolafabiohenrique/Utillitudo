@@ -387,8 +387,8 @@ const products = [
   { id:359, name:"Bicicleta Aro 29 Ksw Xlt 100 24 Marchas Alumínio", category:"Esportes e Fitness", price:849.99, originalPrice:null, marketplace:"Mercado Livre", image:"https://http2.mlstatic.com/D_NQ_NP_2X_698816-MLA109600409566_042026-F.webp", affiliateUrl:"https://meli.la/2Wzq2HM", sections:[] },
   { id:360, name:"Caneca Xícara Personalizada Copo GTA 325ml | | Gamer | Presente para Fãs de Grand Theft Auto", category:"Ofertas e Promoções", price:27.90, originalPrice:42.90, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-820ld-mpwueir89x4w63.webp", affiliateUrl:"https://s.shopee.com.br/LpxAEvIRi", sections:[] },
   { id:361, name:"Suporte De Cabeça P/ Celular - Meudome", category:"Ofertas e Promoções", price:163.90, originalPrice:209.90, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-820ma-msu4hn6eq8li0e.webp", affiliateUrl:"https://s.shopee.com.br/5VY3JoIURu", sections:[] },
-  { id:362, name:"Bolsa Feminina Com Alça Removível Novidade", category:"Ofertas e Promoções", price:34.90, originalPrice:72.90, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-820mf-mwa53ixqosg331.webp", affiliateUrl:"https://s.shopee.com.br/4qIMWfabkG", sections:[] }
-  { id:362, name:"Suporte Magnético Para Celular Rotação 360° Dobrável Uso Universal", category:"Ofertas e Promoções", price:18.99, originalPrice:34.99, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/sg-11134201-822z2-mi0704h31erq3b.webp", affiliateUrl:"https://s.shopee.com.br/2BHbMlYuhB", sections:[] }
+  { id:362, name:"Bolsa Feminina Com Alça Removível Novidade", category:"Ofertas e Promoções", price:34.90, originalPrice:72.90, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-820mf-mwa53ixqosg331.webp", affiliateUrl:"https://s.shopee.com.br/4qIMWfabkG", sections:[] },
+  { id:363, name:"Suporte Magnético Para Celular Rotação 360° Dobrável Uso Universal", category:"Ofertas e Promoções", price:18.99, originalPrice:34.99, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/sg-11134201-822z2-mi0704h31erq3b.webp", affiliateUrl:"https://s.shopee.com.br/2BHbMlYuhB", sections:[] }
 ];
 
 const state = {
@@ -410,6 +410,15 @@ const affiliateUrl = product => {
   }
   return product.affiliateUrl;
 };
+const isProductReady = product =>
+  typeof product.name === "string" &&
+  product.name.trim() !== "" &&
+  typeof product.marketplace === "string" &&
+  product.marketplace.trim() !== "" &&
+  typeof product.image === "string" &&
+  product.image.trim() !== "" &&
+  Number.isFinite(product.price) &&
+  (product.id === 31 || (typeof product.affiliateUrl === "string" && /^https?:\/\//i.test(product.affiliateUrl)));
 
 function updateSeoMetadata({ title, description, canonicalUrl, structuredData }) {
   document.title = title;
@@ -454,8 +463,8 @@ function updateSeoMetadata({ title, description, canonicalUrl, structuredData })
 function categoryProductCard(product) {
   const pct = discount(product);
   const isFavorite = state.favorites.includes(product.id);
-  const productUrl = product.id === 31 ? "kit-3-calcinha-fio-dental.html" : affiliateUrl(product);
-  const productTarget = product.id === 31 ? "" : ' target="_blank" rel="sponsored noopener noreferrer"';
+  const productUrl = affiliateUrl(product);
+  const productTarget = ' target="_blank" rel="sponsored noopener noreferrer"';
   return `<article class="product-card" ${product.id === 31 ? 'data-product-id="31"' : ""}><div class="product-card__image"><img src="${product.image}" alt="${product.name}" loading="lazy">${pct > 0 ? `<span class="discount-badge">-${pct}%</span>` : ""}<button class="favorite-btn ${isFavorite ? "active" : ""}" type="button" data-favorite="${product.id}" aria-label="${isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg></button></div><div class="product-card__body"><span class="marketplace">${product.marketplace}</span><h3 class="product-name">${product.name}</h3><div class="price-row">${product.originalPrice ? `<span class="old-price">${money(product.originalPrice)}</span>` : ""}<span class="price">${money(product.price)}</span></div><div class="product-card__actions"><a class="btn" href="${productUrl}"${productTarget}>Ver produto</a><button class="bag-add-btn ${state.bag.includes(product.id) ? "active" : ""}" type="button" data-bag="${product.id}">${state.bag.includes(product.id) ? "Na sacola ✓" : "Adicionar à sacola"}</button></div></div></article>`;
 }
 
@@ -464,9 +473,7 @@ function initCategoryPage() {
   const category = categories.find(item => item.name === categoryName) || categories[0];
   const categoryUrl = `https://utillitudo.netlify.app/${location.pathname.split("/").pop()}`;
   const categoryDescription = `Descubra produtos de ${category.name} e ofertas selecionadas na UTILLITUDO. Confira opções de lojas online e acesse as ofertas disponíveis.`;
-  const categoryProducts = products.filter(product =>
-    product.category === categoryName && product.name && product.image && Number.isFinite(product.price)
-  );
+  const categoryProducts = products.filter(product => product.category === categoryName && isProductReady(product));
   updateSeoMetadata({
     title: `${category.name} | Ofertas e produtos selecionados | UTILLITUDO`,
     description: categoryDescription,
@@ -499,7 +506,7 @@ function initCategoryPage() {
           <button type="submit" aria-label="Pesquisar">⌕</button>
         </form>
       </div>
-      <nav class="nav"><div class="container nav__inner"><a href="index.html">Início</a><a href="index.html#categorias">Todas as categorias</a><a href="index.html#ofertas">Ofertas</a></div></nav>
+      <nav class="nav"><div class="container nav__inner"><a href="index.html">Início</a><a href="index.html#categorias">Todas as categorias</a><a href="ofertas-promocoes.html">Ofertas</a></div></nav>
     </header>
     <main class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Início</a><span>›</span><strong>${category.name}</strong></nav>
@@ -517,7 +524,7 @@ function initCategoryPage() {
   `;
 
   function renderCategoryProducts() {
-    let list = products.filter(product => product.category === categoryName);
+    let list = products.filter(product => product.category === categoryName && isProductReady(product));
     const sort = document.getElementById("categorySort").value;
     if (sort === "priceAsc") list.sort((a,b) => a.price - b.price);
     if (sort === "priceDesc") list.sort((a,b) => b.price - a.price);
@@ -529,8 +536,6 @@ function initCategoryPage() {
   document.getElementById("categorySort").addEventListener("change", renderCategoryProducts);
   renderCategoryProducts();
   document.addEventListener("click", event => {
-    const productCard = event.target.closest("[data-product-id='31']");
-    if (productCard && !event.target.closest("a, button")) location.href = "kit-3-calcinha-fio-dental.html";
     const button = event.target.closest("[data-favorite]");
     if (button) {
       const id = Number(button.dataset.favorite);
@@ -593,11 +598,11 @@ function renderCategories() {
 function renderSection(section, targetId) {
   const target = document.getElementById(targetId);
   if (!target) return;
-  target.innerHTML = products.filter(product => product.sections.includes(section)).slice(0,5).map(productCard).join("");
+  target.innerHTML = products.filter(product => isProductReady(product) && product.sections.includes(section)).slice(0,5).map(productCard).join("");
 }
 
 function applyFiltersAndSort() {
-  let list = [...products];
+  let list = products.filter(isProductReady);
   if (state.category) list = list.filter(product => product.category === state.category);
   if (state.query) {
     const q = state.query.toLocaleLowerCase();
@@ -790,4 +795,11 @@ renderSection("featured","featuredGrid");
 updateFavoriteButtons();
 renderFavorites();
 initHero();
+const initialSearch = new URLSearchParams(location.search).get("search")?.trim();
+if (initialSearch) {
+  document.getElementById("searchInput").value = initialSearch;
+  state.query = initialSearch;
+  applyFiltersAndSort();
+  document.getElementById("searchResults").scrollIntoView({ behavior:"smooth", block:"start" });
+}
 }

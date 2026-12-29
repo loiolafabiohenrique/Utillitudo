@@ -124,8 +124,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer ul { list-style:none; padding:0; margin:0; }
 .footer li { margin:10px 0; font-size:12px; }
 .footer a:hover { color:white; }
-.socials { display:flex; gap:8px; margin-top:18px; }
-.socials a { width:32px; height:32px; display:grid; place-items:center; border:1px solid #475467; border-radius:50%; color:white; font-size:12px; font-weight:800; }
 .footer__bottom { min-height:56px; display:flex; justify-content:space-between; gap:20px; align-items:center; border-top:1px solid #344054; color:#98a2b3; font-size:10px; }
 
 .drawer-backdrop { position:fixed; inset:0; z-index:90; background:rgba(16,24,40,.45); opacity:0; visibility:hidden; transition:.3s; }
