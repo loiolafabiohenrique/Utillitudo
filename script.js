@@ -388,7 +388,7 @@ const products = [
   { id:360, name:"Caneca Xícara Personalizada Copo GTA 325ml | | Gamer | Presente para Fãs de Grand Theft Auto", category:"Ofertas e Promoções", price:27.90, originalPrice:42.90, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-820ld-mpwueir89x4w63.webp", affiliateUrl:"https://s.shopee.com.br/LpxAEvIRi", sections:[] },
   { id:361, name:"Suporte De Cabeça P/ Celular - Meudome", category:"Ofertas e Promoções", price:163.90, originalPrice:209.90, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-820ma-msu4hn6eq8li0e.webp", affiliateUrl:"https://s.shopee.com.br/5VY3JoIURu", sections:[] },
   { id:362, name:"Bolsa Feminina Com Alça Removível Novidade", category:"Ofertas e Promoções", price:34.90, originalPrice:72.90, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-820mf-mwa53ixqosg331.webp", affiliateUrl:"https://s.shopee.com.br/4qIMWfabkG", sections:[] }
-
+  { id:362, name:"Suporte Magnético Para Celular Rotação 360° Dobrável Uso Universal", category:"Ofertas e Promoções", price:18.99, originalPrice:34.99, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/sg-11134201-822z2-mi0704h31erq3b.webp", affiliateUrl:"https://s.shopee.com.br/2BHbMlYuhB", sections:[] }
 ];
 
 const state = {
