@@ -1,12 +1,33 @@
 (() => {
   const feed = document.querySelector(".video-feed");
   const cards = [...feed.querySelectorAll(".video-card")];
+  const requestedVideoId = new URLSearchParams(window.location.search).get("video");
+  const requestedCard = /^[\w-]{11}$/.test(requestedVideoId || "")
+    ? cards.find(card => {
+      const frame = card.querySelector('iframe[data-player="youtube"]');
+      const source = frame?.dataset.src;
+      return source && new URL(source, window.location.href).pathname.endsWith(`/embed/${requestedVideoId}`);
+    })
+    : null;
 
-  for (let index = cards.length - 1; index > 0; index--) {
-    const randomIndex = Math.floor(Math.random() * (index + 1));
+  if (requestedCard) {
+    cards.splice(cards.indexOf(requestedCard), 1);
+    cards.unshift(requestedCard);
+  }
+
+  for (let index = cards.length - 1; index > (requestedCard ? 1 : 0); index--) {
+    const firstShuffledIndex = requestedCard ? 1 : 0;
+    const randomIndex = firstShuffledIndex + Math.floor(Math.random() * (index + 1 - firstShuffledIndex));
     [cards[index], cards[randomIndex]] = [cards[randomIndex], cards[index]];
   }
   cards.forEach(card => feed.appendChild(card));
+  if (requestedCard) {
+    window.history.scrollRestoration = "manual";
+    feed.scrollTop = 0;
+    window.addEventListener("pageshow", () => {
+      feed.scrollTop = 0;
+    }, { once: true });
+  }
 
   const visibility = new Map(cards.map(card => [card, 0]));
   const loadedFrames = new WeakSet();
@@ -29,7 +50,19 @@
 
   function controlCard(card, action) {
     const frame = card.querySelector("iframe");
-    if (!frame || !loadedFrames.has(frame) || frame.src === "about:blank") return;
+    if (!frame) return;
+    if (frame.src === "about:blank") {
+      if (action === "play" && frame.dataset.src) {
+        const source = new URL(frame.dataset.src, document.baseURI);
+        if (frame.dataset.player === "youtube") {
+          source.searchParams.set("controls", "0");
+          source.searchParams.set("cc_load_policy", "0");
+        }
+        frame.src = source.toString();
+      }
+      return;
+    }
+    if (!loadedFrames.has(frame)) return;
 
     if (frame.dataset.player === "youtube") {
       if (action === "play") postYouTubeCommand(frame, "mute");
