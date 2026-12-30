@@ -181,7 +181,7 @@ const products = [
   { id:153, name:"Sifão Sanfonado Preto Ajustável Extensivo Flexível Pia ", category:"Cozinha e Utensílios", price:17.90, originalPrice:null, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-7r98o-m0ogc2n2ryip6d.webp", affiliateUrl:"https://s.shopee.com.br/8poR8xrMsA", sections:[] },
   { id:154, name:"Mini Liquidificador Portátil Shake Take Juice Cup 6 Lâminas Recarregável", category:"Cozinha e Utensílios", price:45.99, originalPrice:null, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-7r98o-lqkdzeerd9un2b.webp", affiliateUrl:"https://s.shopee.com.br/20y70Ux12l", sections:[] },
   { id:155, name:"Sanduicheira Grill Antiaderente Black Kian 110v / 220v", category:"Eletrodomésticos", price:60.99, originalPrice:null, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/sg-11134201-82613-mkwrhezmhq0xec.webp", affiliateUrl:"https://s.shopee.com.br/W9JDpEFWW", sections:[] },
-  { id:156, name:"Micro-ondas Midea Mastercook 20L Branco 127V", category:"Eletrodomésticos", price:499.99, originalPrice:null, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/sg-11134201-825b9-mqot0k65jdhd23.webp", affiliateUrl:"https://s.shopee.com.br/5qApZmTZ0d", sections:[] },
+  { id:156, name:"Micro-ondas Midea Mastercook 20L Branco 127V", category:"Eletrodomésticos", price:469.99, originalPrice:null, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/sg-11134201-825b9-mqot0k65jdhd23.webp", affiliateUrl:"https://s.shopee.com.br/5qApZmTZ0d", sections:[] },
   { id:157, name:"Máquina de Lavar Electrolux 15kg Branca Essential Care com Cesto", category:"Eletrodomésticos", price:1949.90, originalPrice:null, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/sg-11134201-7rfgx-m9yiuyct4ugc5e.webp", affiliateUrl:"https://s.shopee.com.br/9Kkhkh8vvS", sections:[] },
   { id:158, name:"Kit ate 2 Cinta Modeladora Feminina Pala Cintura Alta Reduz Barriga Empina Bumbum", category:"Moda Feminina", price:24.99, originalPrice:null, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/sg-11134201-825ad-muhydkaiqex156.webp", affiliateUrl:"https://s.shopee.com.br/5VXzBpJ9VX", sections:[] },
   { id:159, name:"Vestido Feminino Curto Rodado Camponesa Alcinha Estampado", category:"Moda Feminina", price:57.90, originalPrice:null, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-81z1k-mhkgczey3h8h38.webp", affiliateUrl:"https://s.shopee.com.br/7VJ3Zc8Zca", sections:[] },
@@ -400,16 +400,16 @@ const products = [
   { id:361, name:"Suporte De Cabeça P/ Celular - Meudome", category:"Ofertas e Promoções", price:163.90, originalPrice:209.90, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-820ma-msu4hn6eq8li0e.webp", affiliateUrl:"https://s.shopee.com.br/5VY3JoIURu", sections:[] },
   { id:362, name:"Bolsa Feminina Com Alça Removível Novidade", category:"Ofertas e Promoções", price:34.90, originalPrice:72.90, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/br-11134207-820mf-mwa53ixqosg331.webp", affiliateUrl:"https://s.shopee.com.br/4qIMWfabkG", sections:[] },
   { id:363, name:"Suporte Magnético Para Celular Rotação 360° Dobrável Uso Universal", category:"Ofertas e Promoções", price:18.99, originalPrice:34.99, marketplace:"Shopee", image:"https://down-bs-br.img.susercontent.com/sg-11134201-822z2-mi0704h31erq3b.webp", affiliateUrl:"https://s.shopee.com.br/2BHbMlYuhB", sections:[] },
-  { id:364, name:"", category:"Automotivo", price:"", originalPrice:null, marketplace:"Shopee", image:"", affiliateUrl:"", sections:[] },
-  { id:365, name:"", category:"Automotivo", price:"", originalPrice:null, marketplace:"Shopee", image:"", affiliateUrl:"", sections:[] },
-  { id:366, name:"", category:"Automotivo", price:"", originalPrice:null, marketplace:"Shopee", image:"", affiliateUrl:"", sections:[] },
-  { id:367, name:"", category:"Automotivo", price:"", originalPrice:null, marketplace:"Shopee", image:"", affiliateUrl:"", sections:[] },
-  { id:368, name:"", category:"Automotivo", price:"", originalPrice:null, marketplace:"Shopee", image:"", affiliateUrl:"", sections:[] },
-  { id:369, name:"", category:"Automotivo", price:"", originalPrice:null, marketplace:"Shopee", image:"", affiliateUrl:"", sections:[] },
-  { id:370, name:"", category:"Automotivo", price:"", originalPrice:null, marketplace:"Shopee", image:"", affiliateUrl:"", sections:[] },
-  { id:371, name:"", category:"Automotivo", price:"", originalPrice:null, marketplace:"Shopee", image:"", affiliateUrl:"", sections:[] },
-  { id:372, name:"", category:"Automotivo", price:"", originalPrice:null, marketplace:"Shopee", image:"", affiliateUrl:"", sections:[] },
-  { id:373, name:"", category:"Automotivo", price:"", originalPrice:null, marketplace:"Shopee", image:"", affiliateUrl:"", sections:[] },
+  { id:364, name:"Módulo Automotivo Stetsom EX3000 3000W RMS Som Automotivo Digital 1, 2 ou 4 Ohms", category:"Automotivo", price:622.90, originalPrice:null, marketplace:"Shopee", image:"https://down-zl-br.img.susercontent.com/br-11134207-81ztc-mkibdjq95zi8ec.webp", affiliateUrl:"https://s.shopee.com.br/20yBsm2wxS", sections:[] },
+  { id:365, name:"Antena Automotiva 6,0dB Rádio Veículo Automotivo Shark Tipo Barbatana Tubarão", category:"Automotivo", price:21.99, originalPrice:null, marketplace:"Shopee", image:"https://down-zl-br.img.susercontent.com/br-11134207-820lu-mukttg5fs9vm51.webp", affiliateUrl:"https://s.shopee.com.br/AUwk0Rrn4n", sections:[] },
+  { id:366, name:"Cabo Flexível Tc Cobre 1,0mm² Rolo 25m Diversas Cores Automotivo", category:"Automotivo", price:54.90, originalPrice:null, marketplace:"Shopee", image:"https://down-zl-br.img.susercontent.com/sg-11134201-823oa-mp9om5l4czr6bf.webp", affiliateUrl:"https://s.shopee.com.br/6q3RdtER7J", sections:[] },
+  { id:367, name:"Suporte Celular Banco Traseiro Regulável Porta Celular Automotivo", category:"Automotivo", price:15.99, originalPrice:null, marketplace:"Shopee", image:"https://down-zl-br.img.susercontent.com/br-11134207-820lz-mqo1h3w25ceb56.webp", affiliateUrl:"https://s.shopee.com.br/115ehEdUno", sections:[] },
+  { id:368, name:"Stickers Cartela com 29 Adesivos para Carro e Som Automotivo | Estilo Exclusivo, Tuning", category:"Automotivo", price:27.90, originalPrice:38.90, marketplace:"Shopee", image:"https://down-zl-br.img.susercontent.com/br-11134207-7r98o-mavqdizautfzc5.webp", affiliateUrl:"https://s.shopee.com.br/AAJtcC1hdJ", sections:[] },
+  { id:369, name:"Conjunto Tapete Automotivo 5 Peças, Personagens e Marcas", category:"Automotivo", price:149.90, originalPrice:null, marketplace:"Shopee", image:"https://down-zl-br.img.susercontent.com/br-11134207-7r98o-m0xb7us6vvi892.webp", affiliateUrl:"https://s.shopee.com.br/80FP2ILCOE", sections:[] },
+  { id:370, name:"Carpete Com Resina Automotivo Forração Festa Caixa de Som Evento Carro 2m", category:"Automotivo", price:45.90, originalPrice:null, marketplace:"Shopee", image:"https://down-zl-br.img.susercontent.com/sg-11134201-824g0-me4l8yfnt7usc6.webp", affiliateUrl:"https://s.shopee.com.br/3g6PsOMww6", sections:[] },
+  { id:371, name:"Alto Falante Porta Carro 5 Polegadas Flex 110WRMS", category:"Automotivo", price:139.99, originalPrice:null, marketplace:"Shopee", image:"https://down-zl-br.img.susercontent.com/sg-11134201-7rblp-m5oq3us30tz4e7.webp", affiliateUrl:"https://s.shopee.com.br/115ehaqC9w", sections:[] },
+  { id:372, name:"Feltro Automotivo Assoalho Protetor Assoalho Térmica E Acústica Grosso Firme", category:"Automotivo", price:62.99, originalPrice:null, marketplace:"Shopee", image:"https://down-zl-br.img.susercontent.com/br-11134207-7r98o-lr36gkrjx1d076.webp", affiliateUrl:"https://s.shopee.com.br/60UKesQgGz", sections:[] },
+  { id:373, name:"Courvin Uruguai Couro Sintético 1,4 x 50cm Automotivo Banco Academia Carro Moto", category:"Automotivo", price:53.90, originalPrice:null, marketplace:"Shopee", image:"https://down-zl-br.img.susercontent.com/br-11134207-7r98o-lstxhg4oxvln05.webp", affiliateUrl:"https://s.shopee.com.br/50bnTEThDM", sections:[] },
 ];
 
 const state = {
@@ -440,6 +440,87 @@ const isProductReady = product =>
   product.image.trim() !== "" &&
   Number.isFinite(product.price) &&
   (product.id === 31 || (typeof product.affiliateUrl === "string" && /^https?:\/\//i.test(product.affiliateUrl)));
+
+function shareButtonMarkup(product) {
+  return `<button class="share-btn" type="button" data-share-product="${product.id}" aria-label="Compartilhar produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.8 10.3 6.4-3.6M8.8 13.7l6.4 3.6"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg></button>`;
+}
+
+let shareToastTimer;
+function showShareToast(message) {
+  let toast = document.getElementById("toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "toast";
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.classList.add("visible");
+  clearTimeout(shareToastTimer);
+  shareToastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
+}
+
+async function copyAffiliateLink(url) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(url);
+    return;
+  }
+
+  const input = document.createElement("textarea");
+  input.value = url;
+  input.setAttribute("readonly", "");
+  input.style.position = "fixed";
+  input.style.opacity = "0";
+  document.body.appendChild(input);
+  input.select();
+  let copied;
+  try {
+    copied = document.execCommand("copy");
+  } finally {
+    input.remove();
+  }
+  if (!copied) throw new Error("O navegador não conseguiu copiar o link.");
+}
+
+async function shareProduct(product) {
+  const url = affiliateUrl(product);
+  if (url === "#") {
+    showShareToast("Link do produto indisponível.");
+    return;
+  }
+
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({ title: product.name, text: product.name, url });
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+      console.error("Não foi possível compartilhar o produto.", error);
+      showShareToast("Não foi possível compartilhar o produto.");
+    }
+    return;
+  }
+
+  try {
+    await copyAffiliateLink(url);
+    showShareToast("Link copiado!");
+  } catch (error) {
+    console.error("Não foi possível copiar o link do produto.", error);
+    showShareToast("Não foi possível copiar o link.");
+  }
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-share-product]");
+  if (!button) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+  const product = products.find(item => item.id === Number(button.dataset.shareProduct));
+  if (product) void shareProduct(product);
+});
 
 function updateSeoMetadata({ title, description, canonicalUrl, structuredData }) {
   document.title = title;
@@ -486,7 +567,7 @@ function categoryProductCard(product) {
   const isFavorite = state.favorites.includes(product.id);
   const productUrl = affiliateUrl(product);
   const productTarget = ' target="_blank" rel="sponsored noopener noreferrer"';
-  return `<article class="product-card" ${product.id === 31 ? 'data-product-id="31"' : ""}><div class="product-card__image"><img src="${product.image}" alt="${product.name}" loading="lazy">${pct > 0 ? `<span class="discount-badge">-${pct}%</span>` : ""}<button class="favorite-btn ${isFavorite ? "active" : ""}" type="button" data-favorite="${product.id}" aria-label="${isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg></button></div><div class="product-card__body"><span class="marketplace">${product.marketplace}</span><h3 class="product-name">${product.name}</h3><div class="price-row">${product.originalPrice ? `<span class="old-price">${money(product.originalPrice)}</span>` : ""}<span class="price">${money(product.price)}</span></div><div class="product-card__actions"><a class="btn" href="${productUrl}"${productTarget}>Ver produto</a><button class="bag-add-btn ${state.bag.includes(product.id) ? "active" : ""}" type="button" data-bag="${product.id}">${state.bag.includes(product.id) ? "Na sacola ✓" : "Adicionar à sacola"}</button></div></div></article>`;
+  return `<article class="product-card"><div class="product-card__image"><img src="${product.image}" alt="${product.name}" loading="lazy">${pct > 0 ? `<span class="discount-badge">-${pct}%</span>` : ""}${shareButtonMarkup(product)}<button class="favorite-btn ${isFavorite ? "active" : ""}" type="button" data-favorite="${product.id}" aria-label="${isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg></button></div><div class="product-card__body"><span class="marketplace">${product.marketplace}</span><h3 class="product-name">${product.name}</h3><div class="price-row">${product.originalPrice ? `<span class="old-price">${money(product.originalPrice)}</span>` : ""}<span class="price">${money(product.price)}</span></div><div class="product-card__actions"><a class="btn" href="${productUrl}"${productTarget}>Ver produto</a><button class="bag-add-btn ${state.bag.includes(product.id) ? "active" : ""}" type="button" data-bag="${product.id}">${state.bag.includes(product.id) ? "Na sacola ✓" : "Adicionar à sacola"}</button></div></div></article>`;
 }
 
 function initCategoryPage() {
@@ -589,6 +670,7 @@ function productCard(product) {
       <div class="product-card__image">
         <img src="${product.image}" alt="${product.name}" loading="lazy">
         ${pct > 0 ? `<span class="discount-badge">-${pct}%</span>` : ""}
+        ${shareButtonMarkup(product)}
         <button class="favorite-btn ${isFavorite ? "active" : ""}" type="button" data-favorite="${product.id}" aria-label="${isFavorite ? "Remover dos favoritos" : "Adicionar aos favoritos"}">${heartIcon()}</button>
       </div>
       <div class="product-card__body">
